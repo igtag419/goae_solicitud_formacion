@@ -1,0 +1,42 @@
+GOAE · SISTEMA DE ENLISTAMIENTO Y FORMACIÓN · V1
+
+CONTENIDO NUEVO
+- reclutamiento.html + recruitment.js: lista de oficiales disponibles, solicitud pública, contador, consulta de estado y pantalla animada de aceptación.
+- oficiales.html + officers.js: registro con código, inicio de sesión, disponibilidad, fotografía, solicitudes y asignaciones.
+- supabase-config.js: URL y clave pública (anon/publishable) del proyecto Supabase.
+- supabase-schema.sql: tablas, permisos RLS, funciones RPC, bucket de fotografías y Realtime.
+- goae-training.js y training.css: conexión compartida y estilos.
+
+PASOS PARA ACTIVARLO
+1. Abre tu proyecto de Supabase.
+2. En Project Settings > API, copia Project URL y la clave anon/publicable.
+3. Abre supabase-config.js y sustituye los dos textos PEGA_AQUI por esos valores.
+   No introduzcas nunca la clave service_role en un archivo web.
+4. En Supabase > SQL Editor, crea una consulta nueva, pega el contenido de supabase-schema.sql y ejecútala.
+5. En Authentication > Providers > Email, decide la confirmación de correo. Para probar de forma sencilla, puedes desactivar temporalmente Confirm email. Si la mantienes activa, el oficial debe confirmar su correo y luego iniciar sesión en el mismo navegador para terminar de validar su código.
+6. Sube el contenido completo de la carpeta goae-portal al repositorio de GitHub que publica el portal. Conserva assets/ y todos los archivos nuevos.
+7. Espera al despliegue de Vercel y abre /reclutamiento.html y /oficiales.html.
+8. Crea la primera cuenta desde /oficiales.html con el código que estableció el alto mando. Después activa «Estoy disponible» y sube una fotografía.
+9. Prueba una solicitud desde una ventana privada o un segundo navegador. Acepta desde el panel del oficial.
+
+CÓDIGO DE OFICIAL
+El código inicial configurado en la función de base de datos es 42093026GOAE. Se compara en Supabase; no se valida únicamente en JavaScript. Si en el futuro quieres cambiarlo, modifica el registro de private.officer_invite_codes desde el SQL Editor (actualizando el hash SHA-256) y no publiques códigos nuevos en páginas públicas.
+
+FUNCIONAMIENTO Y LÍMITES DE ESTA PRIMERA VERSIÓN
+- Los oficiales pueden aceptar tantos reclutas simultáneamente como puedan atender. No hay límite por oficial.
+- La aceptación es atómica: si varios oficiales pulsan a la vez sobre una misma solicitud, solo uno consigue asignársela.
+- Los oficiales reciben cambios en tiempo real mientras tienen abierto el panel. Las notificaciones del sistema operativo funcionan si el navegador permite notificaciones y el panel está abierto.
+- El recluta consulta el estado automáticamente cada pocos segundos y no necesita recargar la página.
+- La pantalla final muestra exactamente el texto «Entre en el canal de voz de ENLISTAMIENTO para recibir la formación». No incluye invitación ni enlace de Discord.
+- Esta versión no envía todavía notificaciones Push cuando el navegador está completamente cerrado. Para ello hace falta añadir VAPID + un servicio/función de envío Push en servidor y guardar las suscripciones de cada oficial.
+- El primer panel no incorpora todavía una interfaz de administración de alto mando ni un mecanismo de recuperación de solicitudes abandonadas. Esas funciones pueden añadirse después de verificar el flujo principal.
+
+SEGURIDAD
+- La clave anon/publicable está pensada para usarse en navegador; las políticas RLS y las funciones SECURITY DEFINER limitan las operaciones.
+- Nunca publiques service_role.
+- El código de oficial se guarda como hash en un esquema privado y la función de alta requiere una sesión autenticada.
+- La lista pública de oficiales solo devuelve nombre y fotografía de quienes se marcaron disponibles.
+- El token de seguimiento del recluta se guarda separado y con hash; no se expone a los oficiales.
+
+NOTA
+El proyecto se entrega preparado para conectar a Supabase, pero no puede quedar operativo hasta que introduzcas la URL/clave de tu proyecto y ejecutes el SQL. No he podido probarlo contra tu base de datos porque no tengo acceso a tu proyecto Supabase.

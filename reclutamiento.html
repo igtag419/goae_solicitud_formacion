@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="theme-color" content="#302018">
+<meta name="description" content="Solicita tu Entrenamiento Básico de GOAE y espera la asignación de un oficial instructor.">
+<title>Solicitar entrenamiento | GOAE</title><link rel="stylesheet" href="styles.css"><link rel="stylesheet" href="training.css">
+</head>
+<body><div class="topline"></div>
+<header class="masthead"><a href="index.html"><img class="banner" src="assets/cabecera-goae.webp" alt="Cabecera institucional de GOAE"></a><div class="brandline"><div class="brandname">GOAE — PORTAL VANGUARDISTA<small>LA GRAN ORDEN ABSOLUTISTA ESPAÑOLA</small></div><a class="recruit-mini" href="oficiales.html">Acceso de oficiales</a><button class="menu-toggle" aria-expanded="false" aria-label="Abrir menú">☰ Menú</button></div></header>
+<div class="navwrap"><nav class="nav"><a href="index.html">Inicio</a><a href="institucion.html">Institución</a><a href="unidades.html">Unidades</a><a href="vanguardia.html">Vanguardia</a><a href="entrenamiento.html">Formación</a><a href="reclutamiento.html" aria-current="page">Reclutamiento</a><a href="comunidad.html">Comunidad</a></nav></div>
+<main>
+<section class="pagehead"><div class="container"><div class="eyebrow">Incorporación y formación inicial</div><h1>Centro de Enlistamiento</h1><p>Consulta qué oficiales están disponibles y solicita que uno de ellos imparta tu Entrenamiento Básico.</p></div></section>
+<section class="content"><div class="container training-container">
+  <div class="training-heading"><span class="eyebrow">Personal instructor</span><h2>Oficiales disponibles</h2><p>Estos oficiales pueden aceptar nuevas solicitudes de formación.</p></div>
+  <div id="available-officers" class="officer-public-grid"><div class="training-empty">Cargando oficiales disponibles…</div></div>
+  <div class="request-panel" id="request-panel">
+    <div class="training-heading"><span class="eyebrow">Solicitud de formación</span><h2>Solicitar entrenamiento básico</h2><p>Introduce tus datos para que los oficiales puedan identificarte.</p></div>
+    <form id="recruit-form" class="training-form">
+      <label>Nombre o identificación del recluta<input name="recruit_name" maxlength="60" required placeholder="Cómo deben llamarte"></label>
+      <label>Usuario de Roblox<input name="roblox_username" maxlength="40" required placeholder="Tu usuario de Roblox"></label>
+      <button class="btn primary" type="submit">Solicitar entrenamiento básico</button>
+      <p class="form-note">Al enviar la solicitud, permanecerás en esta página para consultar su estado.</p>
+    </form>
+  </div>
+  <section id="waiting-panel" class="waiting-panel" hidden aria-live="polite">
+    <div class="pulse-mark">✦</div><span class="pill">Solicitud enviada</span><h2>Espere pacientemente, por favor.</h2>
+    <p>Los oficiales están siendo notificados. En cuanto uno acepte tu solicitud, aparecerá aquí la información de tu instructor.</p>
+    <div class="wait-clock"><span id="wait-counter">00:00:00</span><small>TIEMPO DE ESPERA</small></div>
+    <div class="live-line"><i></i> Solicitud pendiente de aceptación</div>
+    <button id="cancel-request" class="btn secondary" type="button">Cancelar solicitud</button>
+  </section>
+  <section id="accepted-panel" class="accepted-panel" hidden aria-live="assertive">
+    <div class="accepted-flash">✦</div><span class="pill accepted-pill">Entrenamiento aceptado</span>
+    <h2>¡UN OFICIAL HA ACEPTADO TU SOLICITUD!</h2>
+    <img id="accepted-photo-large" class="accepted-photo-large" src="" alt="Fotografía del oficial instructor">
+    <h3 id="accepted-name-large"></h3><p>Será tu instructor de formación básica.</p>
+    <div class="accepted-next" id="accepted-next" hidden>
+      <div class="accepted-officer-mini"><img id="accepted-photo-small" src="" alt=""><div><strong id="accepted-name-small"></strong><small>Tu instructor asignado</small></div><span class="status-dot"></span></div>
+      <div class="voice-instruction"><div class="headset-symbol">◖</div><h3>¡Es hora de recibir tu formación!</h3><p>Entre en el canal de voz de <strong>ENLISTAMIENTO</strong> para recibir la formación.</p><span class="voice-label">CANAL DE VOZ · ENLISTAMIENTO</span></div>
+    </div>
+  </section>
+  <div id="setup-warning" class="setup-warning" hidden><strong>Configuración pendiente:</strong> el portal necesita conectarse al proyecto Supabase de GOAE antes de recibir solicitudes reales. Consulta <code>CONFIGURAR_GOAE.txt</code>.</div>
+</div></section>
+</main>
+<footer class="footer"><div class="container footerinner"><div><strong>GOAE — Portal Vanguardista</strong><p>La Gran Orden Absolutista Española · Comunidad de Roblox</p><p>© <span data-year></span> GOAE. Portal comunitario.</p></div><div class="footerlinks"><a href="entrenamiento.html">Formación</a><a href="oficiales.html">Acceso de oficiales</a><a href="institucion.html">Institución</a></div></div></footer>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="supabase-config.js"></script><script src="goae-training.js"></script><script src="script.js"></script><script src="recruitment.js"></script>
+</body></html>
